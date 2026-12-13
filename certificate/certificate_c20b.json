@@ -1,0 +1,88 @@
+{
+  "target": "L_sym, L_peak_even, C_70, independent general C_20b construction, and non-symmetric RBM bridge",
+  "bound_type": "upper_bound",
+  "prior_sota": {
+    "C_20b": "<= 1/e ~ 0.36787944 (OpenAI Oct 5 2026 preprint, Theorem 1.2); < infinity (Klartag-Lehec GAFA 2025); L_K < sqrt(2)/e ~ 0.52026 (Kipp-Milman Nov 30 2026, arXiv:2611.41211)",
+    "C_70": "< infinity (Milman 1986; Pisier 1989); < 6 claimed in Eriksson preprint (11 Dec 2026, ARR-2026-3YX0P8HC6G9F699Q)",
+    "L_sym": "<= 1/e ~ 0.36787944 via general entropy bound (OpenAI Oct 5 2026); Kipp-Milman Section 5 (arXiv:2611.41211) reports numerical even entropy estimates c_e ~ 1.22251 (~0.29449) and 1.22825 (~0.29280) without full verification details",
+    "L_peak_even": "< 1 for peak-defined isotropic constant of even log-concave measures (Kipp-Milman Nov 30 2026, arXiv:2611.41211, Section 4.1)"
+  },
+  "claimed_bounds": {
+    "c_a_lower": "9443/10000",
+    "C_20b_upper": "3890/10000",
+    "c_e_lower": "12102/10000",
+    "L_sym_upper": "2982/10000",
+    "L_peak_even_upper": "8105/10000",
+    "kappa_star_upper": "16818/10000",
+    "C_70_upper": "20722/10000",
+    "C_RBM_gen_upper": "27033/10000"
+  },
+  "bridge_parameters": {
+    "t1": "5374/1000000",
+    "t2": "3516/10000",
+    "alpha1": "12363/100000",
+    "beta1": "4347/100000"
+  },
+  "general_certificate": {
+    "poincare_constant": 1,
+    "hermite_min_degree": 2,
+    "parameters": {
+      "a0": "7377/2500",
+      "a1": "1617/10000",
+      "a2": "19141/5000",
+      "ap": "1899/625",
+      "nu": "23309/10000",
+      "C": "1743/2500",
+      "lam": "3877/2500",
+      "D": "821/625",
+      "mu": "11139/10000",
+      "b1": "3811/2000",
+      "u_v": "1197/5000",
+      "w1": "14679/5000",
+      "eta": "14437/10000",
+      "x0": "3797/10000",
+      "c1": "23807/10000"
+    },
+    "c0": "-23373/50000",
+    "domain_2d": {
+      "q_small": "1/25",
+      "x_min": "1/100",
+      "x_max": "30/1"
+    },
+    "domain_1d": {
+      "r_min": "1/1000",
+      "r_max": "40/1"
+    }
+  },
+  "even_certificate": {
+    "poincare_constant": 2,
+    "hermite_min_degree": 3,
+    "parameters": {
+      "a0": "32131/10000",
+      "a1": "1041/2000",
+      "a2": "30723/10000",
+      "ap": "4847/10000",
+      "nu": "26777/10000",
+      "C": "4107/5000",
+      "lam": "408/625",
+      "D": "5049/10000",
+      "mu": "777/625",
+      "b1": "8083/5000",
+      "u_v": "388/625",
+      "w1": "31981/10000",
+      "eta": "131/100",
+      "x0": "1579/10000",
+      "c1": "5581/2500"
+    },
+    "c0": "-20809/100000",
+    "domain_2d": {
+      "q_small": "1/20",
+      "x_min": "1/100",
+      "x_max": "25/1"
+    },
+    "domain_1d": {
+      "r_min": "1/1000",
+      "r_max": "20/1"
+    }
+  }
+}
