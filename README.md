@@ -1,4 +1,13 @@
-# Reverse Brunn–Minkowski Constant ($C_{70} \le 20722/10000$) and Even Slicing ($L_{\mathrm{sym}} \le 2982/10000$)
+# Reverse Brunn–Minkowski Constant (`C_70a`): Lean Lower Bound (`>= 120281/100000`) and Analytic Upper Bound (`<= 20722/10000`)
+
+This repository contains two separate deliverables for [`teorth/optimizationproblems` constant `70a`](https://teorth.github.io/optimizationproblems/constants/70a.html) (the symmetric Reverse Brunn–Minkowski constant, `constants/70a.md`):
+
+- **Lower bound — Lean 4.36.0 (`lower-bound-lean/`)**: proves `ReverseBrunnMinkowskiLB.reverse_brunn_minkowski_ge`, establishing $C_{70a} \ge 120281/100000 = 1.20281$ given Milman's finiteness theorem (zero `sorry` in `Solution.lean` closure, standard axioms only; see [`lower-bound-lean/README.md`](lower-bound-lean/README.md)).
+- **Upper bound — analytic proof + numerical certificate (root `PROOF.md`, `certificate/`, `verify/`)**: unrefereed analytic proof with a standalone Python-stdlib 110-digit directed-interval certificate for $C_{70a} \le 20722/10000 = 2.0722$ (not formalized in Lean).
+
+---
+
+## Analytic Upper-Bound Package (`PROOF.md`, `certificate/`, `verify/`)
 
 This package provides a self-contained analytic proof (`PROOF.md`), an exact
 rational certificate (`certificate/certificate_c20b.json`), and a standalone
@@ -7,7 +16,7 @@ zero-dependency Python-stdlib outward-rounded interval verifier
 `70a`** (the symmetric Reverse Brunn--Minkowski constant, `constants/70a.md`),
 certifying the explicit dimension-free upper bound
 
-$$C_{70} \le \frac{20722}{10000} = 2.0722, \qquad C_{\mathrm{RBM}}^{\mathrm{gen}} \le \frac{27033}{10000} = 2.7033,$$
+$$C_{70a} \le \frac{20722}{10000} = 2.0722, \qquad C_{\mathrm{RBM}}^{\mathrm{gen}} \le \frac{27033}{10000} = 2.7033,$$
 
 derived via a non-symmetric Reverse Brunn--Minkowski bridge (`PROOF.md`, §5)
 from the companion even and general log-concave slicing bounds
@@ -29,10 +38,9 @@ $K \subset \mathbb{R}^n$).
   (1986), no. 1, 25--28; see also G. Pisier, *The Volume of Convex Bodies and
   Banach Space Geometry*, Cambridge Univ. Press, 1989) proved the qualitative
   dimension-free finiteness $C_{70} < \infty$ (the current entry recorded on
-  `constants/70a.md`). A recent preprint by L. Eriksson (`ARR-2026-3YX0P8HC6G9F699Q`,
-  11 Dec 2026) also states an explicit upper bound $C_{70} < 6$. Theorem 5.1
+  `constants/70a.md`). Theorem 5.1
   (`PROOF.md`, §5) gives a self-contained candidate upper bound
-  $C_{70} \le 20722/10000 = 2.0722$ for centrally symmetric convex bodies,
+  $C_{70a} \le 20722/10000 = 2.0722$ for centrally symmetric convex bodies,
   together with a non-symmetric bridge yielding
   $C_{\mathrm{RBM}}^{\mathrm{gen}} \le 27033/10000 = 2.7033$ self-contained
   from Theorem A (or $< 2.55691$ when paired with the general bound
@@ -123,10 +131,11 @@ formalization:
 
 | Path | Description |
 | :--- | :--- |
-| `PROOF.md` | Self-contained analytic proof (§1--§6, Appendices A--B) |
+| `lower-bound-lean/` | Lean 4.36.0 lower-bound formalization (`C_70a >= 120281/100000`; own `SHA256SUMS.txt`) |
+| `PROOF.md` | Analytic upper-bound proof (§1--§6, Appendices A--B; not Lean-verified) |
 | `certificate/certificate_c20b.json` | Exact rational witness (zero raw JSON floats) |
 | `verify/verify_stdlib.py` | Standalone zero-dependency 110-digit stdlib directed `Decimal` verifier |
-| `SHA256SUMS.txt` | SHA-256 manifest for all package files |
+| `SHA256SUMS.txt` | SHA-256 manifest for all tracked repository files except itself |
 | `LICENSE` | CC-BY-NC-SA-4.0 license |
 
 ## Reproduction
@@ -138,9 +147,7 @@ python3 verify/verify_stdlib.py
 ```
 
 Also verified identically under optimized bytecode (`python3 -B -I -O verify/verify_stdlib.py`).
-Expected status: `ALL NUMERICAL CERTIFICATE CHECKS PASSED (EXIT 0)` (measured
-runtime ~37--38 seconds on a single efficiency core; typically 15--45 seconds
-depending on hardware). Printed intervals enclose the computed upper-bound (or
+Expected status: `ALL NUMERICAL CERTIFICATE CHECKS PASSED (EXIT 0)` (typically 15--45 seconds depending on hardware). Printed intervals enclose the computed upper-bound (or
 entropy lower-bound) expressions; the universal constant bounds rely on the
 analytic reductions in `PROOF.md`.
 

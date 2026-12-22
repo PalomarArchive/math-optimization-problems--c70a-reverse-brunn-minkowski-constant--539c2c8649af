@@ -8,12 +8,12 @@ theorem ReverseBrunnMinkowskiLB.reverse_brunn_minkowski_ge (C : ℝ) (hC : Admis
     (120281 : ℝ) / 100000 ≤ C
 ```
 
-For every $n \ge 4$, setting $k = \lfloor n / e \rfloor$, $t = k / n$,
-$B_1 = \frac{1 - t}{2}[-1, 1]^n$, and $B_2 = \frac{t (n!)^{1/n}}{2} B_1^n$
-gives $|B_1|^{1/n} + |B_2|^{1/n} = 1$. For any linear map $u : \mathbb{R}^n \to \mathbb{R}^n$
+For $n \ge 4$, setting $k = \lfloor n / e \rfloor$, $t = k / n$,
+$K = \frac{1 - t}{2}[-1, 1]^n$, and $L = \frac{t (n!)^{1/n}}{2} B_1^n$ (where $B_1^n$ is the cross-polytope)
+gives $|K|^{1/n} + |L|^{1/n} = 1$. For any linear map $u : \mathbb{R}^n \to \mathbb{R}^n$
 with $|\det u| = 1$, orthogonal prism extrusion, Szász's determinant inequality,
 and a quantitative Mehler-stability refinement of Barthe's reverse Brascamp-Lieb
-volume bound yield a uniform asymptotic lower bound exceeding $120281 / 100000 = 1.20281$.
+volume bound produce bounds on $C_{70a}$ that tend (as $n \to \infty$) to a value exceeding $120281 / 100000 = 1.20281$.
 
 ## Provenance and Prior Bounds
 
@@ -24,18 +24,18 @@ volume bound yield a uniform asymptotic lower bound exceeding $120281 / 100000 =
 - **Cube–cross-polytope and quantitative Barthe–Mehler stability**: Reid Ryo Kawane
   ([Kaw2026-70a], 2026, `doi:10.5281/zenodo.25373392`) introduced the cube–cross-polytope
   construction and quantitative reverse Brascamp-Lieb stability refinement proving
-  $C_{70a} > 1.2028^*$. This formalization adapts that cube–cross-polytope and
-  Barthe–Mehler strategy into Mathlib v4.36.0, replacing the finite-$n$ perturbation
-  argument with a continuous Sampford-concavity B4 enclosure on $[0, 1]$, a 79-bin
-  two-tier component transfer certificate at $\mu = 394 / 100000$, and fixed-cardinality
-  orthogonal prism extrusion to prove $C_{70a} \ge 120281 / 100000 = 1.20281$.
+  $C_{70a} > 1.2028^*$. This formalization adapts the mathematical cube–cross-polytope and
+  Barthe–Mehler strategy independently into Mathlib v4.36.0 (no Lean code copied),
+  using a four-integral Gaussian moment enclosure (`B4`) via Sampford concavity on $[0, 1]$,
+  a kernel-checked 79-bin certificate at $\mu = 394 / 100000$, and orthogonal
+  prism extrusion to prove $C_{70a} \ge 120281 / 100000 = 1.20281$.
 
 Selected lower bounds on $C_{70a}$ (from the `70a` catalog, December 2026; `*` marks
 limited independent verification; this formalization is likewise unreviewed):
 
 | Reference | Lower bound | Margin vs. reference |
 | :--- | :--- | :--- |
-| Trivial scaling | $1$ | $+0.20281$ |
+| Brunn–Minkowski (trivial) | $1$ | $+0.20281$ |
 | V. Patankar (2026, `[Pat2026]`) | $1.201927$ | $+8.83 \times 10^{-4}$ |
 | Ricardo Pinho (2026, `[Pin2026]`) | $1.20194336$ | $+8.6664 \times 10^{-4}$ |
 | Reid Ryo Kawane (2026, `[Kaw2026-70a]`) | $1.2028^*$ | $+1.0 \times 10^{-5}$ |
@@ -66,10 +66,11 @@ limited independent verification; this formalization is likewise unreviewed):
      certificates establishing the four continuous integral constants
      $K = (0.06050, 0.02010, 0.05750, 0.01850)$ on $[0, 1]$.
    - `TransferCert.lean`, `TransferCertM2Defs.lean`, `TransferCertM2ChecksA/B.lean`,
+     `TransferCertEndpointDefs.lean`, `TransferCertEndpointChecksA/B.lean`,
      `TransferCertSound.lean`, `TransferCertFull.lean`, `ComponentSoundness.lean`,
      `ComponentTheorem.lean`, `FrameEntropyBridge.lean` — 79-bin two-tier component
      transfer cancellation at $\mu = 394 / 100000$ and frame-entropy deficit bridge.
-4. **Szasz Inequality, Orthogonal Prism Extrusion, and Asymptotic Closure**:
+4. **Szász Inequality, Orthogonal Prism Extrusion, and Asymptotic Closure**:
    - `Szasz.lean`, `SzaszFull.lean`, `SzaszAMGM.lean` — Schur-complement and block-Sylvester
      proof of Szász's inequality and the unimodular Gram-minor AM–GM lower bound.
    - `ZonotopeReduction.lean`, `DisjointPrismGeom.lean`, `DisjointPrism.lean`,

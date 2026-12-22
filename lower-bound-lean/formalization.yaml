@@ -8,8 +8,9 @@ project:
     Milman's reverse Brunn-Minkowski inequality for centrally symmetric convex
     bodies in R^n satisfies C >= 120281 / 100000 = 1.20281
     (teorth/optimizationproblems constant 70a). Using scaled cube and
-    cross-polytope pairs B_1 = ((1-t)/2) [-1,1]^n and B_2 = (t (n!)^{1/n}/2) B_1^n
-    at k = floor(n/e), the proof combines orthogonal prism extrusion, Szasz's
+    cross-polytope pairs K = ((1-t)/2) [-1,1]^n and L = (t (n!)^{1/n}/2) B_1^n
+    (cross-polytope) at k = floor(n/e), the proof combines orthogonal prism
+    extrusion, Szasz's
     determinant inequality, a quantitative Mehler-stability refinement of
     Barthe's reverse Brascamp-Lieb volume bound for orthogonal projections of
     B_1^n, and an exact integer two-tier component transfer certificate verified
@@ -30,7 +31,7 @@ classification:
     - "65G20"
 
 sources:
-  - title: "Inegalite de Brunn-Minkowsky inverse et applications a la theorie locale des espaces normes"
+  - title: "Inegalite de Brunn-Minkowsky [sic] inverse et applications a la theorie locale des espaces normes"
     authors:
       - "Vitali D. Milman"
     type: "paper"
@@ -80,18 +81,17 @@ sources:
     authors:
       - "Reid Ryo Kawane"
     id: "doi:10.5281/zenodo.25373392"
-    type: "paper"
+    type: "other"
     location: "https://github.com/mrsoarer-rgb/c70a-reverse-brunn-minkowski-lean4/tree/148bed97aa0c3eae7e52cca639ff74e6e1f6573e"
-    relationship: "adapts"
+    relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
       Introduces the cube-cross-polytope construction and quantitative Mehler-stability
       refinement of Barthe's reverse Brascamp-Lieb inequality establishing C_70a > 1.2028*
       (limited independent verification in the catalog). This formalization adapts the
-      cube-cross-polytope and quantitative Barthe-Mehler framework and proves
-      C_70a >= 120281/100000 = 1.20281 via a continuous Sampford-concavity B4 enclosure,
-      a 79-bin two-tier component transfer certificate at mu = 394/100000, and orthogonal
-      prism extrusion in Mathlib v4.36.0.
+      mathematical framework independently in Mathlib v4.36.0 (no Lean code copied or ported)
+      and proves C_70a >= 120281/100000 = 1.20281 via a continuous Sampford-concavity B4
+      enclosure, a 79-bin certificate at mu = 394/100000, and orthogonal prism extrusion.
   - title: "Optimization Problems: Constant 70a (Reverse Brunn-Minkowski constant)"
     contributors:
       - name: "Damek Davis"
@@ -110,8 +110,8 @@ sources:
 related_formalizations:
   - name: "c70a-reverse-brunn-minkowski-lean4"
     id: "https://github.com/mrsoarer-rgb/c70a-reverse-brunn-minkowski-lean4/tree/148bed97aa0c3eae7e52cca639ff74e6e1f6573e"
-    relationship: "adapts"
-    note: "Standalone zero-Mathlib Lean 4.35.0 certificate for C_70a > 1.2028* ([Kaw2026-70a])."
+    relationship: "independent"
+    note: "Standalone zero-Mathlib Lean 4.35.0 certificate for C_70a > 1.2028* ([Kaw2026-70a]); consulted as mathematical literature only, no Lean code copied or adapted."
 
 status:
   scope: >-
@@ -147,7 +147,7 @@ fidelity:
   divergences: |
     Compared to the infimum definition C_RBM = inf {C > 0 : AdmissibleRBM C} on teorth/optimizationproblems constants/70a.md:
     (1) Solution.lean proves the universal lower bound `∀ C, AdmissibleRBM C → 120281 / 100000 ≤ C` rather than `120281 / 100000 ≤ sInf {C | AdmissibleRBM C}`. Passing to `sInf` requires additionally knowing `{C | AdmissibleRBM C}` is nonempty (Milman's finiteness theorem `C_RBM < ∞`), which is not formalized here; once nonemptiness is supplied, `le_csInf` immediately yields `120281 / 100000 ≤ sInf {C | AdmissibleRBM C}`.
-    (2) Centrally symmetric convex bodies are modeled in `Fin n → ℝ` with Lebesgue product measure `MeasureTheory.volume` and `LinearMap.det u` with `|LinearMap.det u| = 1`, matching the standard Euclidean volume definition on `ℝ^n`.
+    (2) Centrally symmetric convex bodies are modeled in `Fin n → ℝ` with Lebesgue product measure `MeasureTheory.volume` and linear maps satisfying `|LinearMap.det u| = 1` (rather than `SL(n)` / `det u = 1` as in Milman's original statement). Allowing orientation-reversing unimodular maps enlarges the class, weakening `AdmissibleRBM` and therefore strengthening the lower bound.
 
 review:
   status: "unreviewed"
