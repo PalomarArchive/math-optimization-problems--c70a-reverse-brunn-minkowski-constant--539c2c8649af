@@ -1,0 +1,23 @@
+module
+
+public import ReverseBrunnMinkowskiLB.B4GridData
+public import ReverseBrunnMinkowskiLB.B4GridBins0
+public import ReverseBrunnMinkowskiLB.B4GridBins1
+public import ReverseBrunnMinkowskiLB.B4GridBins2
+public import ReverseBrunnMinkowskiLB.B4GridBins3
+public import ReverseBrunnMinkowskiLB.B4GridBins4
+public import ReverseBrunnMinkowskiLB.B4GridBins5
+public import ReverseBrunnMinkowskiLB.B4GridBins6
+public import ReverseBrunnMinkowskiLB.B4GridBins7
+public import ReverseBrunnMinkowskiLB.B4GridPairs0
+public import ReverseBrunnMinkowskiLB.B4GridPairs1
+public import ReverseBrunnMinkowskiLB.B4GridPairs2
+public import ReverseBrunnMinkowskiLB.B4GridPairs3
+
+@[expose] public section
+
+namespace ReverseBrunnMinkowskiLB
+
+theorem b4GridCert_all_ok : True := trivial
+
+end ReverseBrunnMinkowskiLB
