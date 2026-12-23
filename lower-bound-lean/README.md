@@ -70,7 +70,7 @@ limited independent verification; this formalization is likewise unreviewed):
      `b4EvalBin_sound`), deriving the four lower-bound coefficients
      $K = (0.06050, 0.02010, 0.05750, 0.01850)$ (`b4_two_tier_pair_lb`) under the
      respective weight and correlation conditions ($\rho^2 > 3/4$ for the
-     $(1 - \rho^2)$ coefficients and general $\rho$ for the $\rho^2$ coefficients).
+     $(1 - \rho^2)$ coefficients and $\rho^2 \le 3/4$ for the $\rho^2$ coefficients).
    - `TransferCert.lean`, `TransferCertM2Defs.lean`, `TransferCertM2ChecksA/B.lean`,
      `TransferCertEndpointDefs.lean`, `TransferCertEndpointChecksA/B.lean`,
      `TransferCertSound.lean`, `TransferCertFull.lean`, `ComponentSoundness.lean`,
