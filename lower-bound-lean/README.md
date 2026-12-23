@@ -26,7 +26,7 @@ volume bound produce bounds on $C_{70a}$ that tend (as $n \to \infty$) to a valu
   construction and quantitative reverse Brascamp-Lieb stability refinement proving
   $C_{70a} > 1.2028^*$. This formalization adapts the mathematical cube–cross-polytope and
   Barthe–Mehler strategy independently into Mathlib v4.36.0 (no Lean code copied),
-  using a four-integral Gaussian moment enclosure (`B4`) via Sampford concavity on $[0, 1]$,
+  using a four-integral Gaussian moment enclosure (`B4`) over a frame-weight grid in $[0, 1]$ (with Gaussian integrals over $\mathbb{R}$ handled by symmetry, Sampford chord/tangent bounds on $[0, 6]$, and separate tail bounds beyond $6$),
   a kernel-checked 79-bin certificate at $\mu = 394 / 100000$, and orthogonal
   prism extrusion to prove $C_{70a} \ge 120281 / 100000 = 1.20281$.
 
@@ -63,8 +63,14 @@ limited independent verification; this formalization is likewise unreviewed):
      Mills ratio, chord/tangent enclosures, and exact Gaussian interval moments.
    - `B4GridData.lean`, `B4GridBins0..7.lean`, `B4GridPairs0..3.lean`, `B4GridCert.lean`,
      `B4ExpQuadSound.lean`, `B4IntegralSound.lean` — Kernel-verified integer grid
-     certificates establishing the four continuous integral constants
-     $K = (0.06050, 0.02010, 0.05750, 0.01850)$ on $[0, 1]$.
+     certificates over the frame-weight parameter in $[0, 1]$. For the Gaussian
+     moment integrals over $\mathbb{R}$, Lean uses symmetry, applies Sampford
+     chord and tangent bounds on grid segments in $[0, 6]$, and bounds the
+     Gaussian tail on $(6, \infty)$ separately (`exp_neg_half_sq_tail_at_6`,
+     `b4EvalBin_sound`), deriving the four lower-bound coefficients
+     $K = (0.06050, 0.02010, 0.05750, 0.01850)$ (`b4_two_tier_pair_lb`) under the
+     respective weight and correlation conditions ($\rho^2 > 3/4$ for the
+     $(1 - \rho^2)$ coefficients and general $\rho$ for the $\rho^2$ coefficients).
    - `TransferCert.lean`, `TransferCertM2Defs.lean`, `TransferCertM2ChecksA/B.lean`,
      `TransferCertEndpointDefs.lean`, `TransferCertEndpointChecksA/B.lean`,
      `TransferCertSound.lean`, `TransferCertFull.lean`, `ComponentSoundness.lean`,
