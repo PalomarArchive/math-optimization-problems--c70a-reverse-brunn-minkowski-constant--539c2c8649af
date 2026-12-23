@@ -83,7 +83,7 @@ sources:
     id: "doi:10.5281/zenodo.25373392"
     type: "other"
     location: "https://github.com/mrsoarer-rgb/c70a-reverse-brunn-minkowski-lean4/tree/148bed97aa0c3eae7e52cca639ff74e6e1f6573e"
-    relationship: "background"
+    relationship: "adapts"
     author_endorsement: "not-contacted"
     note: >-
       Introduces the cube-cross-polytope construction and quantitative Mehler-stability
